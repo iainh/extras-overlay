@@ -1,0 +1,28 @@
+# extras-overlay
+
+A Gentoo ebuild repository for packages that are not in the main Gentoo tree.
+
+| Package | What it is |
+| --- | --- |
+| `media-fonts/geist` | Geist, the sans-serif face from [Vercel's Geist family](https://github.com/vercel/geist-font). Installs the static TTFs. |
+| `media-fonts/geist-mono` | Geist Mono, the monospace face from [Vercel's Geist family](https://github.com/vercel/geist-font). Installs the static TTFs. |
+
+To add the overlay to a Gentoo system, put this in `/etc/portage/repos.conf/extras.conf`, then run `emaint sync -r extras`:
+
+```ini
+[extras]
+location = /var/db/repos/extras
+sync-type = git
+sync-uri = <git URL of this repository>
+auto-sync = yes
+```
+
+To use a local checkout without syncing, set `location` to the checkout and leave out the `sync-*` lines.
+
+Packages are keyworded `~amd64 ~arm64`. On a stable system, accept them in `/etc/portage/package.accept_keywords`.
+
+## Adding a package
+
+1. Create `category/package/package-version.ebuild` and a `metadata.xml`.
+2. Add the category to `profiles/categories` if it is new.
+3. Run `ebuild category/package/package-version.ebuild manifest` to write the `Manifest`.
