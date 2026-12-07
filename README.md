@@ -6,6 +6,7 @@ A Gentoo ebuild repository for packages that are not in the main Gentoo tree.
 | --- | --- |
 | `dev-util/amp-desktop-bin` | The [Amp](https://ampcode.com/docs/apps/linux) desktop app, repackaged from Amp's `.deb`. Proprietary: accept `all-rights-reserved` for it in `/etc/portage/package.license`. |
 | `gui-apps/chonk-dock` | Chonk Dock, ChonkStep's NeXTSTEP-style dock with instruments, launchers and dockapps. Runs on X11 or any Wayland compositor with layer-shell. |
+| `gui-wm/chonkstep` | [ChonkStep](https://github.com/chriskearney/chonkstep), a floating Wayland compositor and window manager built as a Hyprland drop-in for Omarchy. Built from source; alpha software. |
 | `media-fonts/geist` | Geist, the sans-serif face from [Vercel's Geist family](https://github.com/vercel/geist-font). Installs the static TTFs. |
 | `media-fonts/geist-mono` | Geist Mono, the monospace face from [Vercel's Geist family](https://github.com/vercel/geist-font). Installs the static TTFs. |
 
