@@ -4,6 +4,7 @@ A Gentoo ebuild repository for packages that are not in the main Gentoo tree.
 
 | Package | What it is |
 | --- | --- |
+| `app-editors/nucleotide` | [Nucleotide](https://github.com/iainh/nucleotide), a native GUI for the Helix editor built on GPUI. Syntax highlighting needs grammars: run `nucl --grammar fetch` and `nucl --grammar build` once. The unkeyworded `9999` ebuild tracks `main`. |
 | `dev-util/amp-desktop-bin` | The [Amp](https://ampcode.com/docs/apps/linux) desktop app, repackaged from Amp's `.deb`. Proprietary: accept `all-rights-reserved` for it in `/etc/portage/package.license`. |
 | `gui-apps/chonk-dock` | Chonk Dock, ChonkStep's NeXTSTEP-style dock with instruments, launchers and dockapps. Runs on X11 or any Wayland compositor with layer-shell. |
 | `gui-wm/chonkstep` | [ChonkStep](https://github.com/chriskearney/chonkstep), a floating Wayland compositor and window manager built as a Hyprland drop-in for Omarchy. Built from source; alpha software. |
