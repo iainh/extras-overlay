@@ -18,12 +18,15 @@ LICENSE+=" MIT WTFPL-1"
 SLOT="0"
 
 DEPEND="
-	gui-libs/wlroots:0.20[X]
+	gui-libs/wlroots:0.20[libinput,X]
+	dev-libs/libinput:=
 	dev-libs/wayland
 	media-libs/fontconfig
 	media-libs/freetype
 	media-libs/libjpeg-turbo:=
 	media-libs/libpng:=
+	media-libs/libpulse
+	sys-apps/dbus
 	x11-libs/libdrm
 	x11-libs/libxcb:=
 	x11-libs/libxkbcommon
@@ -56,4 +59,9 @@ pkg_postinst() {
 	optfeature "running on a console without logind" sys-auth/seatd
 	optfeature "a Wayland terminal" gui-terms/foot
 	optfeature "changing settings in one window" gui-apps/waystep-control-centre
+	optfeature "locking the screen" gui-apps/swaylock
+	optfeature "the volume keys" "media-video/pipewire[sound-server]" media-sound/pulseaudio-daemon
+	optfeature "the bell's Sound mode" media-libs/libcanberra-gtk3
+	optfeature "screenshots and screen sharing through portals" gui-libs/xdg-desktop-portal-wlr
+	optfeature "file choosers and settings through portals" sys-apps/xdg-desktop-portal-gtk
 }
