@@ -54,6 +54,6 @@ src_install() {
 
 pkg_postinst() {
 	optfeature "running on a console without logind" sys-auth/seatd
-	optfeature "the default menu's terminal" x11-terms/xterm
-	optfeature "WPrefs from the Appearance menu" x11-wm/windowmaker
+	optfeature "a Wayland terminal" gui-terms/foot
+	optfeature "changing settings in one window" gui-apps/waystep-control-centre
 }
