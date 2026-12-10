@@ -7,7 +7,7 @@ ZIG_SLOT="0.17"
 # The build compiles C sources and translates C headers.
 ZIG_NEEDS_LLVM=1
 EGIT_REPO_URI="https://github.com/iainh/waystep-control-centre.git"
-inherit git-r3 xdg zig
+inherit git-r3 optfeature xdg zig
 
 DESCRIPTION="Settings application for the WayStep compositor"
 HOMEPAGE="https://github.com/iainh/waystep-control-centre"
@@ -26,6 +26,7 @@ DEPEND="
 	media-libs/freetype
 	media-libs/libjpeg-turbo:=
 	media-libs/libpng:=
+	media-libs/libpulse
 	sys-apps/dbus
 	x11-libs/libxkbcommon
 "
@@ -52,4 +53,12 @@ src_configure() {
 	)
 
 	zig_src_configure
+}
+
+pkg_postinst() {
+	xdg_pkg_postinst
+
+	optfeature "the Bluetooth page" net-wireless/bluez
+	optfeature "the Sound page" "media-video/pipewire[sound-server]" media-sound/pulseaudio-daemon
+	optfeature "the Screen Lock page's default locker" gui-apps/swaylock
 }
