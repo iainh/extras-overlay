@@ -60,6 +60,7 @@ pkg_postinst() {
 	optfeature "a Wayland terminal" gui-terms/foot
 	optfeature "changing settings in one window" gui-apps/waystep-control-centre
 	optfeature "locking the screen" gui-apps/swaylock
+	optfeature "locking the screen in WayStep's style (set LockCommand to \"waystep-lock -f\")" gui-apps/waystep-lock
 	optfeature "the volume keys" "media-video/pipewire[sound-server]" media-sound/pulseaudio-daemon
 	optfeature "the bell's Sound mode" media-libs/libcanberra-gtk3
 	optfeature "screenshots and screen sharing through portals" gui-libs/xdg-desktop-portal-wlr
