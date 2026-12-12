@@ -55,8 +55,3 @@ src_configure() {
 
 	zig_src_configure
 }
-
-pkg_postinst() {
-	elog "To make WayStep lock the screen with waystep-lock, run:"
-	elog "  waystep-wdwrite WindowMaker LockCommand '\"waystep-lock -f\"'"
-}

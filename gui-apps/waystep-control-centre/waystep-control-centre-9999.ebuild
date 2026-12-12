@@ -60,6 +60,5 @@ pkg_postinst() {
 
 	optfeature "the Bluetooth page" net-wireless/bluez
 	optfeature "the Sound page" "media-video/pipewire[sound-server]" media-sound/pulseaudio-daemon
-	optfeature "the Screen Lock page's default locker" gui-apps/swaylock
-	optfeature "WayStep's own locker, set on the Screen Lock page as \"waystep-lock -f\"" gui-apps/waystep-lock
+	optfeature "choosing swaylock on the Screen Lock page instead of waystep-lock" gui-apps/swaylock
 }

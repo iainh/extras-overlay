@@ -35,6 +35,8 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 BDEPEND+=" dev-util/wayland-scanner"
+# The global defaults lock the screen with waystep-lock, which needs WayStep.
+PDEPEND="gui-apps/waystep-lock"
 
 src_unpack() {
 	git-r3_src_unpack
@@ -53,14 +55,18 @@ src_configure() {
 src_install() {
 	zig_src_install
 	dodoc docs/{architecture,session}.md
+
+	# Lock with WayStep's own locker rather than the built-in swaylock. Set
+	# in the installed file, as a unit test checks the stock one.
+	sed -i '/^}$/i\\tLockCommand = "waystep-lock -f";' "${ED}"/etc/waystep/WindowMaker || die
+	grep -q 'LockCommand = "waystep-lock -f";' "${ED}"/etc/waystep/WindowMaker || die
 }
 
 pkg_postinst() {
 	optfeature "running on a console without logind" sys-auth/seatd
 	optfeature "a Wayland terminal" gui-terms/foot
 	optfeature "changing settings in one window" gui-apps/waystep-control-centre
-	optfeature "locking the screen" gui-apps/swaylock
-	optfeature "locking the screen in WayStep's style (set LockCommand to \"waystep-lock -f\")" gui-apps/waystep-lock
+	optfeature "locking the screen with swaylock instead of waystep-lock" gui-apps/swaylock
 	optfeature "the volume keys" "media-video/pipewire[sound-server]" media-sound/pulseaudio-daemon
 	optfeature "the bell's Sound mode" media-libs/libcanberra-gtk3
 	optfeature "screenshots and screen sharing through portals" gui-libs/xdg-desktop-portal-wlr
