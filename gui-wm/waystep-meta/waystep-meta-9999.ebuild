@@ -1,0 +1,17 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+DESCRIPTION="Meta package for the WayStep compositor and its programs"
+HOMEPAGE="https://github.com/iainh/waystep"
+
+LICENSE="metapackage"
+SLOT="0"
+
+RDEPEND="
+	gui-apps/waystep-control-centre
+	gui-apps/waystep-file-manager
+	gui-apps/waystep-lock
+	gui-wm/waystep
+"
