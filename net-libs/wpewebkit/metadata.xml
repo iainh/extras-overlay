@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>iain@spiralpoint.org</email>
+		<name>Iain H</name>
+	</maintainer>
+	<use>
+		<flag name="drm">Build the WPEPlatform DRM/KMS platform, for running web views without a compositor</flag>
+		<flag name="examples">Install the MiniBrowser example application</flag>
+		<flag name="gamepad">Enable gamepad input support via <pkg>dev-libs/libmanette</pkg></flag>
+		<flag name="seccomp">Run web processes in a <pkg>sys-apps/bubblewrap</pkg> sandbox</flag>
+	</use>
+	<upstream>
+		<bugs-to>https://bugs.webkit.org</bugs-to>
+		<changelog>https://wpewebkit.org/release/</changelog>
+		<doc>https://wpewebkit.org/reference/stable/wpe-webkit-2.0/</doc>
+		<remote-id type="github">WebKit/WebKit</remote-id>
+	</upstream>
+</pkgmetadata>
