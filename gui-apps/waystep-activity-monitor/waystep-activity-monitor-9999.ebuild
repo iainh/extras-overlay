@@ -1,0 +1,46 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+ZIG_SLOT="0.17"
+# The build compiles C sources and translates C headers.
+ZIG_NEEDS_LLVM=1
+EGIT_REPO_URI="https://github.com/iainh/waystep-activity-monitor.git"
+inherit git-r3 xdg zig
+
+DESCRIPTION="Task manager for the WayStep compositor in the style of Windows 2000's"
+HOMEPAGE="https://github.com/iainh/waystep-activity-monitor"
+
+# The build compiles WayStep's toolkit from its source tree (../waystep).
+WAYSTEP_REPO_URI="https://github.com/iainh/waystep.git"
+
+LICENSE="GPL-2+"
+# WayStep's toolkit includes its port of libXpm's XPM parser
+LICENSE+=" MIT"
+SLOT="0"
+
+DEPEND="
+	dev-libs/wayland
+	media-libs/fontconfig
+	media-libs/freetype
+	media-libs/libjpeg-turbo:=
+	media-libs/libpng:=
+	x11-libs/libxkbcommon
+"
+# WayStep provides the theme and fonts.
+RDEPEND="
+	${DEPEND}
+	gui-wm/waystep
+"
+BDEPEND+="
+	dev-libs/wayland-protocols
+	dev-util/wayland-scanner
+"
+
+src_unpack() {
+	git-r3_src_unpack
+	git-r3_fetch "${WAYSTEP_REPO_URI}"
+	git-r3_checkout "${WAYSTEP_REPO_URI}" "${WORKDIR}/waystep"
+	zig_src_unpack
+}
