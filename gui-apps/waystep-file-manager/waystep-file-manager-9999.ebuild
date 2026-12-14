@@ -28,6 +28,8 @@ DEPEND="
 	media-libs/freetype
 	media-libs/libjpeg-turbo:=
 	media-libs/libpng:=
+	media-libs/libwebp:=
+	media-libs/tiff:=
 	sys-apps/file
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf:2

@@ -21,11 +21,16 @@ LICENSE+=" MIT"
 SLOT="0"
 
 DEPEND="
+	dev-libs/glib:2
 	dev-libs/wayland
+	gnome-base/librsvg:2
 	media-libs/fontconfig
 	media-libs/freetype
 	media-libs/libjpeg-turbo:=
 	media-libs/libpng:=
+	media-libs/libwebp:=
+	media-libs/tiff:=
+	x11-libs/cairo
 	x11-libs/libxkbcommon
 "
 # WayStep provides the theme and fonts.

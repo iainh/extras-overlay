@@ -21,12 +21,17 @@ LICENSE+=" MIT"
 SLOT="0"
 
 DEPEND="
+	dev-libs/glib:2
 	dev-libs/wayland
+	gnome-base/librsvg:2
 	media-libs/fontconfig
 	media-libs/freetype
 	media-libs/libjpeg-turbo:=
 	media-libs/libpng:=
+	media-libs/libwebp:=
+	media-libs/tiff:=
 	sys-libs/pam
+	x11-libs/cairo
 	x11-libs/libxkbcommon
 "
 # The login screen runs in "waystep --locked", which only the live WayStep

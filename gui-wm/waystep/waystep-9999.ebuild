@@ -19,14 +19,19 @@ SLOT="0"
 
 DEPEND="
 	gui-libs/wlroots:0.20[libinput,X]
+	dev-libs/glib:2
 	dev-libs/libinput:=
 	dev-libs/wayland
+	gnome-base/librsvg:2
 	media-libs/fontconfig
 	media-libs/freetype
 	media-libs/libjpeg-turbo:=
 	media-libs/libpng:=
 	media-libs/libpulse
+	media-libs/libwebp:=
+	media-libs/tiff:=
 	sys-apps/dbus
+	x11-libs/cairo
 	x11-libs/libdrm
 	x11-libs/libxcb:=
 	x11-libs/libxkbcommon
