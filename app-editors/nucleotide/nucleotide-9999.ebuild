@@ -103,6 +103,9 @@ src_install() {
 
 	insinto /usr/share/${PN}
 	doins -r "${WORKDIR}/runtime"
+	# Nucleotide's own themes, including its default nucleotide-teal.
+	insinto /usr/share/${PN}/runtime/themes
+	doins crates/nucleotide/assets/themes/*.toml
 
 	newicon -s 1024 crates/nucleotide/assets/nucleotide.png nucleotide.png
 	newmenu - nucleotide.desktop <<-EOF
