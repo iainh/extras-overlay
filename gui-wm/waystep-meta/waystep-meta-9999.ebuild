@@ -12,6 +12,7 @@ SLOT="0"
 RDEPEND="
 	gui-apps/waystep-activity-monitor
 	gui-apps/waystep-control-centre
+	gui-apps/waystep-display-manager
 	gui-apps/waystep-file-manager
 	gui-apps/waystep-lock
 	gui-wm/waystep
