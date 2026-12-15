@@ -65,5 +65,6 @@ pkg_postinst() {
 
 	optfeature "the Bluetooth page" net-wireless/bluez
 	optfeature "the Sound page" "media-video/pipewire[sound-server]" media-sound/pulseaudio-daemon
+	optfeature "choosing the power mode on the Power page" sys-power/power-profiles-daemon
 	optfeature "choosing swaylock on the Screen Lock page instead of waystep-lock" gui-apps/swaylock
 }
