@@ -45,7 +45,7 @@ PDEPEND="gui-apps/waystep-lock"
 
 src_unpack() {
 	git-r3_src_unpack
-	zig_src_unpack
+	zig_live_src_unpack
 }
 
 src_configure() {

@@ -50,7 +50,7 @@ src_unpack() {
 	git-r3_src_unpack
 	git-r3_fetch "${WAYSTEP_REPO_URI}"
 	git-r3_checkout "${WAYSTEP_REPO_URI}" "${WORKDIR}/waystep"
-	zig_src_unpack
+	zig_live_src_unpack
 }
 
 src_configure() {

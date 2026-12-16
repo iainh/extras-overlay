@@ -47,5 +47,10 @@ src_unpack() {
 	git-r3_src_unpack
 	git-r3_fetch "${WAYSTEP_REPO_URI}"
 	git-r3_checkout "${WAYSTEP_REPO_URI}" "${WORKDIR}/waystep"
-	zig_src_unpack
+
+	# Zig 0.17.1 rejects the relative .path dependency on waystep when the
+	# package directory is given as an absolute path. The ZBS phases run in
+	# BUILD_DIR, so give it relative to that.
+	ZIG_LOCAL_PKG_DIR=$(realpath -m --relative-to="${BUILD_DIR}" "${ZIG_LOCAL_PKG_DIR}") || die
+	zig_live_src_unpack
 }
