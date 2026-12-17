@@ -7,13 +7,10 @@ ZIG_SLOT="0.17"
 # The build compiles C sources and translates C headers.
 ZIG_NEEDS_LLVM=1
 EGIT_REPO_URI="https://github.com/iainh/waystep-lock.git"
-inherit git-r3 zig
+inherit git-r3 optfeature zig
 
 DESCRIPTION="Screen locker for the WayStep compositor"
 HOMEPAGE="https://github.com/iainh/waystep-lock"
-
-# The build compiles WayStep's toolkit from its source tree (../waystep).
-WAYSTEP_REPO_URI="https://github.com/iainh/waystep.git"
 
 LICENSE="GPL-2+"
 # WayStep's toolkit includes its port of libXpm's XPM parser
@@ -46,17 +43,21 @@ BDEPEND+="
 
 src_unpack() {
 	git-r3_src_unpack
-	git-r3_fetch "${WAYSTEP_REPO_URI}"
-	git-r3_checkout "${WAYSTEP_REPO_URI}" "${WORKDIR}/waystep"
 	zig_live_src_unpack
 }
 
 src_configure() {
 	local my_zbs_args=(
 		# Relative to the /usr prefix, so it reads WayStep's defaults in
-		# /etc/waystep and installs its PAM service in /etc/pam.d.
+		# /etc/waystep and installs its PAM services in /etc/pam.d.
 		-Dsysconfdir=../etc
 	)
 
 	zig_src_configure
+}
+
+pkg_postinst() {
+	# The waystep-lock-fingerprint PAM service skips pam_fprintd when it
+	# is missing, and the lock then takes only the password.
+	optfeature "unlocking with a fingerprint or Touch ID" sys-auth/fprintd
 }

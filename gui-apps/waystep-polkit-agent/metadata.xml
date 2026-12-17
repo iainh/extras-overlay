@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>iain@spiralpoint.org</email>
+		<name>Iain H</name>
+	</maintainer>
+	<longdescription>
+		WayStep's polkit authentication agent: asks for the password, or a fingerprint through pam_fprintd, when a program in the session needs polkit authorisation. With Aurora's fprintd it shows Touch ID's lockout and password-required messages and can offer Use Password.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">iainh/waystep-polkit-agent</remote-id>
+	</upstream>
+</pkgmetadata>
