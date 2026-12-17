@@ -5,6 +5,7 @@ A Gentoo ebuild repository for packages that are not in the main Gentoo tree.
 | Package | What it is |
 | --- | --- |
 | `app-editors/nucleotide` | [Nucleotide](https://github.com/iainh/nucleotide), a native GUI for the Helix editor built on GPUI. Syntax highlighting needs grammars: run `nucl --grammar fetch` and `nucl --grammar build` once. The unkeyworded `9999` ebuild tracks `main`. |
+| `app-text/review` | [Review](https://github.com/iainh/review), a lightweight PDF viewer built on MuPDF and wgpu. It is the default for PDFs in WayStep sessions, through `/etc/xdg/waystep-mimeapps.list`; a default in `~/.config/mimeapps.list` still wins. The unkeyworded `9999` ebuild tracks `main`. |
 | `dev-util/amp-desktop-bin` | The [Amp](https://ampcode.com/docs/apps/linux) desktop app, repackaged from Amp's `.deb`. Proprietary: accept `all-rights-reserved` for it in `/etc/portage/package.license`. |
 | `gui-apps/chonk-dock` | Chonk Dock, ChonkStep's NeXTSTEP-style dock with instruments, launchers and dockapps. Runs on X11 or any Wayland compositor with layer-shell. |
 | `gui-apps/waystep-activity-monitor` | [WayStep Activity Monitor](https://github.com/iainh/waystep-activity-monitor), Windows 2000's Task Manager for WayStep, with tabs for applications, processes, performance, networking and disks. Builds against WayStep's source, so the unkeyworded `9999` ebuild checks out `main` of both repositories. |
