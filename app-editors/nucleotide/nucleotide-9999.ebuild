@@ -107,7 +107,12 @@ src_install() {
 	insinto /usr/share/${PN}/runtime/themes
 	doins crates/nucleotide/assets/themes/*.toml
 
-	newicon -s 1024 crates/nucleotide/assets/nucleotide.png nucleotide.png
+	# hicolor has no 1024x1024 directory, so icon lookups never find the
+	# full-size nucleotide.png. Install the iconset's sizes instead.
+	local size
+	for size in 16 32 128 256 512; do
+		newicon -s ${size} crates/nucleotide/assets/nucleotide.iconset/icon_${size}x${size}.png nucleotide.png
+	done
 	newmenu - nucleotide.desktop <<-EOF
 		[Desktop Entry]
 		Type=Application
