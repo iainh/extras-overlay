@@ -5,6 +5,9 @@
 		<email>iain@spiralpoint.org</email>
 		<name>Iain H</name>
 	</maintainer>
+	<use>
+		<flag name="waystep">Include the frontend drawn with wstk, used instead of GTK under WayStep</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">iainh/zigonaut</remote-id>
 	</upstream>

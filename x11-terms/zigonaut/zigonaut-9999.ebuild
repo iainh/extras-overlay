@@ -16,6 +16,7 @@ LICENSE="MIT"
 # Linked into the binary from libghostty-vt: uucode, simdutf, highway, wuffs
 LICENSE+=" Unicode-3.0 || ( Apache-2.0 MIT ) || ( Apache-2.0 BSD )"
 SLOT="0"
+IUSE="waystep"
 
 DEPEND="
 	>=dev-libs/glib-2.84:2
@@ -24,8 +25,25 @@ DEPEND="
 	>=media-libs/libpng-1.6.48:=
 	x11-libs/cairo
 	x11-libs/pango
+	waystep? (
+		dev-libs/wayland
+		gnome-base/librsvg:2
+		media-libs/fontconfig
+		media-libs/freetype:2
+		media-libs/libjpeg-turbo:=
+		media-libs/libwebp:=
+		media-libs/tiff:=
+		x11-libs/libxkbcommon
+	)
 "
 RDEPEND="${DEPEND}"
+BDEPEND="
+	virtual/pkgconfig
+	waystep? (
+		dev-libs/wayland-protocols
+		dev-util/wayland-scanner
+	)
+"
 
 src_unpack() {
 	git-r3_src_unpack
@@ -35,6 +53,14 @@ src_unpack() {
 	# BUILD_DIR, so give it relative to that.
 	ZIG_LOCAL_PKG_DIR=$(realpath -m --relative-to="${BUILD_DIR}" "${ZIG_LOCAL_PKG_DIR}") || die
 	zig_live_src_unpack
+}
+
+src_configure() {
+	local my_zbs_args=(
+		-Dwaystep=$(usex waystep true false)
+	)
+
+	zig_src_configure
 }
 
 src_test() {
