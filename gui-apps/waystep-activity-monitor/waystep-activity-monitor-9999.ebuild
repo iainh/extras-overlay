@@ -37,6 +37,7 @@ DEPEND="
 RDEPEND="
 	${DEPEND}
 	gui-wm/waystep
+	sys-auth/polkit
 "
 BDEPEND+="
 	dev-libs/wayland-protocols

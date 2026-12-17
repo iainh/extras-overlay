@@ -30,6 +30,7 @@ DEPEND="
 	media-libs/libpng:=
 	media-libs/libwebp:=
 	media-libs/tiff:=
+	sys-apps/dbus
 	sys-apps/file
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf:2
@@ -39,6 +40,7 @@ DEPEND="
 RDEPEND="
 	${DEPEND}
 	gui-wm/waystep
+	sys-fs/udisks:2
 	x11-misc/shared-mime-info
 "
 BDEPEND+="

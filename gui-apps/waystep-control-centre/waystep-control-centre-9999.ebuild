@@ -32,12 +32,14 @@ DEPEND="
 	media-libs/libwebp:=
 	media-libs/tiff:=
 	sys-apps/dbus
+	virtual/libcrypt:=
 	x11-libs/cairo
 	x11-libs/libxkbcommon
 "
 RDEPEND="
 	${DEPEND}
 	gui-wm/waystep
+	sys-auth/polkit
 "
 BDEPEND+="
 	dev-libs/wayland-protocols
