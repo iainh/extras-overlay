@@ -40,6 +40,10 @@ RESTRICT="test"
 #
 # * Speech synthesis is off: it needs Flite or LibSpiel.
 #
+# gst-plugins-good has autoaudiosink and the MP4 and Matroska/WebM
+# demuxers; without autoaudiosink the web process aborts when a page plays
+# audio. gst-plugins-pulse gives autoaudiosink a sink to pick: pulsesink
+# outranks the others and works with PulseAudio and PipeWire's pulse server.
 RDEPEND="
 	app-accessibility/at-spi2-core:2
 	dev-db/sqlite:3
@@ -75,6 +79,8 @@ RDEPEND="
 		media-libs/gst-plugins-base:1.0[egl,opengl]
 		media-plugins/gst-plugins-opus:1.0
 		media-libs/gst-plugins-bad:1.0
+		media-libs/gst-plugins-good:1.0
+		media-plugins/gst-plugins-pulse:1.0
 	)
 	introspection? ( >=dev-libs/gobject-introspection-1.82.0-r2:= )
 	jpegxl? ( media-libs/libjxl:= )
