@@ -22,6 +22,7 @@ A Gentoo ebuild repository for packages that are not in the main Gentoo tree.
 | `media-fonts/geist-mono` | Geist Mono, the monospace face from [Vercel's Geist family](https://github.com/vercel/geist-font). Installs the static TTFs. |
 | `net-libs/wpewebkit` | [WPE WebKit](https://wpewebkit.org), the WebKit port for embedding, built with only its WPEPlatform API (`wpe-webkit-2.0`) and the Wayland and headless platforms. WayStep's browser builds on it. The first build takes a few hours and about 18 GB of disk. |
 | `x11-terms/zigonaut` | [Zigonaut](https://github.com/iainh/zigonaut), a GTK 4 terminal built with Zig on Ghostty's VT library. Built from a snapshot of `main`, since the 0.13.0 tag needs Zig 0.17.0; the unkeyworded `9999` ebuild tracks `main`. |
+| `x11-themes/waystep-icon-theme` | [WayStep's icon theme](https://github.com/iainh/waystep-icon-theme): Sam Hewitt's Faba icons with tan folders, filled in from his Moka theme and Tango's trash. Choose "WayStep" as the icon theme. Built from a snapshot of `main`; the unkeyworded `9999` ebuild tracks `main`. |
 
 To add the overlay to a Gentoo system, put this in `/etc/portage/repos.conf/extras.conf`, then run `emaint sync -r extras`:
 
