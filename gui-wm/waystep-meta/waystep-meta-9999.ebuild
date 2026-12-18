@@ -18,4 +18,5 @@ RDEPEND="
 	gui-apps/waystep-lock
 	gui-apps/waystep-polkit-agent
 	gui-wm/waystep
+	x11-themes/waystep-icon-theme
 "
