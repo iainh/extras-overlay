@@ -17,13 +17,10 @@ LICENSE="GPL-2+"
 LICENSE+=" MIT"
 SLOT="0"
 
-# The build fetches WayStep's tree for its dock protocol, and WayStep's
-# build script looks for wlroots even though the tray does not link it.
 DEPEND="
 	dev-libs/glib:2
 	dev-libs/wayland
 	gnome-base/librsvg:2
-	gui-libs/wlroots:0.20
 	media-libs/fontconfig
 	media-libs/freetype
 	media-libs/libjpeg-turbo:=

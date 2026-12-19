@@ -12,9 +12,6 @@ inherit git-r3 optfeature xdg zig
 DESCRIPTION="Settings application for the WayStep compositor"
 HOMEPAGE="https://github.com/iainh/waystep-control-centre"
 
-# The build compiles WayStep's toolkit from its source tree (../waystep).
-WAYSTEP_REPO_URI="https://github.com/iainh/waystep.git"
-
 LICENSE="GPL-2+"
 # WayStep's toolkit includes its port of libXpm's XPM parser
 LICENSE+=" MIT"
@@ -48,13 +45,6 @@ BDEPEND+="
 
 src_unpack() {
 	git-r3_src_unpack
-	git-r3_fetch "${WAYSTEP_REPO_URI}"
-	git-r3_checkout "${WAYSTEP_REPO_URI}" "${WORKDIR}/waystep"
-
-	# Zig 0.17.1 rejects the relative .path dependency on waystep when the
-	# package directory is given as an absolute path. The ZBS phases run in
-	# BUILD_DIR, so give it relative to that.
-	ZIG_LOCAL_PKG_DIR=$(realpath -m --relative-to="${BUILD_DIR}" "${ZIG_LOCAL_PKG_DIR}") || die
 	zig_live_src_unpack
 }
 
