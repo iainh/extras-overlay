@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>iain@spiralpoint.org</email>
+		<name>Iain H</name>
+	</maintainer>
+	<longdescription>
+		WayStep's system tray: shows the icons programs publish as StatusNotifierItems, with their menus, on tiles in WayStep's Dock, four to a tile, growing by a tile for each further four.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">iainh/waystep-tray</remote-id>
+	</upstream>
+</pkgmetadata>
