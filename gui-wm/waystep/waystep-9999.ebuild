@@ -60,11 +60,6 @@ src_configure() {
 src_install() {
 	zig_src_install
 	dodoc docs/{architecture,session}.md
-
-	# Lock with WayStep's own locker rather than the built-in swaylock. Set
-	# in the installed file, as a unit test checks the stock one.
-	sed -i '/^}$/i\\tLockCommand = "waystep-lock -f";' "${ED}"/etc/waystep/Settings || die
-	grep -q 'LockCommand = "waystep-lock -f";' "${ED}"/etc/waystep/Settings || die
 }
 
 pkg_postinst() {
