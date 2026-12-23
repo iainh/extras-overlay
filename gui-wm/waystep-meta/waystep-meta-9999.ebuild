@@ -17,6 +17,7 @@ RDEPEND="
 	gui-apps/waystep-file-manager
 	gui-apps/waystep-image-viewer
 	gui-apps/waystep-lock
+	gui-apps/waystep-mixer
 	gui-apps/waystep-polkit-agent
 	gui-apps/waystep-tray
 	gui-wm/waystep
