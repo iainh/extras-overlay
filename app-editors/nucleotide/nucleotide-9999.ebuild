@@ -122,6 +122,7 @@ src_install() {
 		Icon=nucleotide
 		Terminal=false
 		Categories=Development;TextEditor;
+		MimeType=text/plain;application/x-zerosize;application/json;inode/directory;
 		StartupWMClass=nucleotide
 	EOF
 
