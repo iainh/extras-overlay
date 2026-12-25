@@ -10,6 +10,7 @@
 		<flag name="examples">Install the MiniBrowser example application</flag>
 		<flag name="gamepad">Enable gamepad input support via <pkg>dev-libs/libmanette</pkg></flag>
 		<flag name="seccomp">Run web processes in a <pkg>sys-apps/bubblewrap</pkg> sandbox</flag>
+		<flag name="webrtc">Enable WebRTC (video and voice calls in web pages) through <pkg>media-plugins/gst-plugins-webrtc</pkg></flag>
 	</use>
 	<upstream>
 		<bugs-to>https://bugs.webkit.org</bugs-to>

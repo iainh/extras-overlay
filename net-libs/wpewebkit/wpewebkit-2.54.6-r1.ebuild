@@ -19,7 +19,8 @@ LICENSE="LGPL-2+ BSD"
 SLOT="2/1"
 KEYWORDS="~amd64 ~arm64"
 
-IUSE="avif drm examples gamepad +gstreamer +introspection jpegxl +keyring +lcms pdf +seccomp spell systemd"
+IUSE="avif drm examples gamepad +gstreamer +introspection jpegxl +keyring +lcms pdf +seccomp spell systemd +webrtc"
+REQUIRED_USE="webrtc? ( gstreamer )"
 
 # Tests do not run when built from tarballs
 # https://bugs.webkit.org/show_bug.cgi?id=215986
@@ -44,6 +45,12 @@ RESTRICT="test"
 # demuxers; without autoaudiosink the web process aborts when a page plays
 # audio. gst-plugins-pulse gives autoaudiosink a sink to pick: pulsesink
 # outranks the others and works with PulseAudio and PipeWire's pulse server.
+#
+# WebRTC goes through GStreamer's webrtcbin (USE_GSTREAMER_WEBRTC), not
+# libwebrtc. The build needs gstreamer-webrtc-1.0 from gst-plugins-bad and
+# OpenSSL 3 (for SFrame); at run time it needs webrtcbin and its ICE,
+# DTLS, SRTP and SCTP elements, and VP8/VP9 from gst-plugins-vpx. H.264
+# calls also want an encoder (gst-plugins-x264 or gst-plugins-openh264).
 RDEPEND="
 	app-accessibility/at-spi2-core:2
 	dev-db/sqlite:3
@@ -93,6 +100,15 @@ RDEPEND="
 	)
 	spell? ( app-text/enchant:2 )
 	systemd? ( sys-apps/systemd:= )
+	webrtc? (
+		>=dev-libs/openssl-3:0=
+		media-plugins/gst-plugins-dtls:1.0
+		media-plugins/gst-plugins-libnice:1.0
+		media-plugins/gst-plugins-sctp:1.0
+		media-plugins/gst-plugins-srtp:1.0
+		media-plugins/gst-plugins-vpx:1.0
+		media-plugins/gst-plugins-webrtc:1.0
+	)
 "
 DEPEND="
 	${RDEPEND}
@@ -184,6 +200,7 @@ src_configure() {
 		-DENABLE_MEDIA_RECORDER=$(usex gstreamer)
 		-DENABLE_MEDIA_STREAM=$(usex gstreamer)
 		-DENABLE_WEBDRIVER=OFF # build failure in WebKitGTK 2.54.0
+		-DENABLE_WEB_RTC=$(usex webrtc)
 		-DUSE_AVIF=$(usex avif)
 		-DUSE_JPEGXL=$(usex jpegxl)
 		-DUSE_LCMS=$(usex lcms)
@@ -191,6 +208,7 @@ src_configure() {
 		# Source/cmake/GStreamerDependencies.cmake
 		-DENABLE_MEDIA_TELEMETRY=OFF
 		-DUSE_GSTREAMER=$(usex gstreamer)
+		-DUSE_GSTREAMER_WEBRTC=$(usex webrtc)
 		# Source/cmake/OptionsWPE.cmake
 		-DENABLE_DOCUMENTATION=OFF
 		-DENABLE_INTROSPECTION=$(usex introspection)
@@ -224,4 +242,5 @@ pkg_postinst() {
 	optfeature "VAAPI encoding support" "media-libs/gst-plugins-bad[vaapi]"
 	optfeature "MPEG-DASH support" "media-plugins/gst-plugins-dash"
 	optfeature "HTTP live streaming (HLS) support" "media-plugins/gst-plugins-hls"
+	use webrtc && optfeature "H.264 in WebRTC calls" "media-plugins/gst-plugins-x264" "media-plugins/gst-plugins-openh264"
 }
