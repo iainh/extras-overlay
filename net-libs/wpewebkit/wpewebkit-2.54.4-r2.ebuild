@@ -19,7 +19,7 @@ LICENSE="LGPL-2+ BSD"
 SLOT="2/1"
 KEYWORDS="~amd64 ~arm64"
 
-IUSE="avif drm examples gamepad +gstreamer +introspection jpegxl +lcms pdf +seccomp spell systemd"
+IUSE="avif drm examples gamepad +gstreamer +introspection jpegxl +keyring +lcms pdf +seccomp spell systemd"
 
 # Tests do not run when built from tarballs
 # https://bugs.webkit.org/show_bug.cgi?id=215986
@@ -84,6 +84,7 @@ RDEPEND="
 	)
 	introspection? ( >=dev-libs/gobject-introspection-1.82.0-r2:= )
 	jpegxl? ( media-libs/libjxl:= )
+	keyring? ( app-crypt/libsecret )
 	lcms? ( media-libs/lcms:2 )
 	seccomp? (
 		sys-apps/bubblewrap
@@ -206,6 +207,8 @@ src_configure() {
 		-DUSE_LIBBACKTRACE=OFF
 		-DUSE_LIBDRM=ON
 		-DUSE_LIBHYPHEN=ON
+		# Keeps HTTP authentication logins in the Secret Service
+		-DUSE_LIBSECRET=$(usex keyring)
 		-DUSE_SYSPROF_CAPTURE=OFF
 	)
 
