@@ -130,6 +130,9 @@ BDEPEND="
 
 CHECKREQS_DISK_BUILD="18G"
 
+# WPE shares the Soup credential store with GTK but lacks its CMake option.
+PATCHES=( "${FILESDIR}/${P}-libsecret.patch" )
+
 pkg_pretend() {
 	if [[ ${MERGE_TYPE} != "binary" ]] ; then
 		if is-flagq "-g*" && ! is-flagq "-g*0" ; then
