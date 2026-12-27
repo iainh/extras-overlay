@@ -130,8 +130,11 @@ BDEPEND="
 
 CHECKREQS_DISK_BUILD="18G"
 
-# WPE shares the Soup credential store with GTK but lacks its CMake option.
-PATCHES=( "${FILESDIR}/${P}-libsecret.patch" )
+PATCHES=(
+	# WPE shares the Soup credential store with GTK but lacks its CMake option.
+	"${FILESDIR}/${P}-libsecret.patch"
+	"${FILESDIR}/${P}-macos-dilation.patch"
+)
 
 pkg_pretend() {
 	if [[ ${MERGE_TYPE} != "binary" ]] ; then
