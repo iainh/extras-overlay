@@ -24,7 +24,6 @@ RDEPEND="
 "
 BDEPEND+="
 	>=dev-util/tree-sitter-cli-0.25.10
-	net-libs/nodejs
 	test? ( ${PYTHON_DEPS} >=llvm-core/clang-15 )
 "
 
@@ -46,7 +45,7 @@ src_configure() {
 src_compile() {
 	zig_src_compile
 	cd tree-sitter-flint || die
-	tree-sitter generate || die
+	tree-sitter generate src/grammar.json || die
 	$(tc-getCC) ${CPPFLAGS} ${CFLAGS} -fPIC -shared -Isrc ${LDFLAGS} \
 		-Wl,-soname,libtree-sitter-flint.so src/parser.c src/scanner.c \
 		-o libtree-sitter-flint.so || die
