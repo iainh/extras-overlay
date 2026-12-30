@@ -6,7 +6,7 @@ EAPI=8
 PYTHON_COMPAT=( python3_{12..15} )
 ZIG_SLOT="0.17"
 ZIG_NEEDS_LLVM=1
-EGIT_REPO_URI="ssh://git@github.com/iainh/flint.git"
+EGIT_REPO_URI="https://github.com/iainh/flint.git"
 inherit git-r3 python-any-r1 toolchain-funcs zig
 
 DESCRIPTION="Flint compiler, language server and Tree-sitter grammar"
