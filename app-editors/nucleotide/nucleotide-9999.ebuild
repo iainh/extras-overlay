@@ -4,7 +4,7 @@
 EAPI=8
 
 EGIT_REPO_URI="https://github.com/iainh/nucleotide.git"
-RUST_MIN_VER="1.96.0"
+RUST_MIN_VER="1.100.0"
 ZIG_SLOT="0.17"
 ZIG_NEEDS_LLVM=1
 inherit cargo desktop git-r3 xdg zig-utils
