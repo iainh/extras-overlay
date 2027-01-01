@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>iain@spiralpoint.org</email>
+		<name>Iain H</name>
+	</maintainer>
+	<longdescription>
+		WayStep's clock: shows the time in amber seven-segment digits on a sunken LED panel on a tile in WayStep's Dock, with optional seconds and a battery bar. Right-click it for its settings.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">iainh/waystep-clock</remote-id>
+	</upstream>
+</pkgmetadata>
